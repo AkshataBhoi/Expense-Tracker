@@ -18,10 +18,11 @@ const allowedOrigins = [
   'http://127.0.0.1:3000',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
-  ...(process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : []),
+  'https://expense-tracker-woad-iota-44.vercel.app',
   ...(process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : []),
-  ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+  ...(process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : []),
 ]
+  .filter(Boolean)
   .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
